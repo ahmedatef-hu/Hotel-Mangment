@@ -27,12 +27,25 @@ const Rooms = () => {
 
   // Filter rooms
   const filteredRooms = rooms.filter(room => {
-    // Search query filter (room number or type)
+    // Search query filter (room number or type in English or Arabic)
     if (searchQuery) {
       const query = searchQuery.toLowerCase();
       const matchesRoomNumber = room.roomNumber.toLowerCase().includes(query);
-      const matchesType = room.type.toLowerCase().includes(query);
-      if (!matchesRoomNumber && !matchesType) return false;
+      const matchesTypeEnglish = room.type.toLowerCase().includes(query);
+      
+      // Arabic translations for room types
+      const arabicTypes = {
+        'single': 'فردي',
+        'double': 'مزدوج',
+        'suite': 'جناح'
+      };
+      
+      const matchesTypeArabic = Object.entries(arabicTypes).some(([english, arabic]) => {
+        return (room.type.toLowerCase() === english && arabic.includes(query)) ||
+               (arabic.includes(query) && room.type.toLowerCase() === english);
+      });
+      
+      if (!matchesRoomNumber && !matchesTypeEnglish && !matchesTypeArabic) return false;
     }
     
     // Type filter
@@ -164,7 +177,7 @@ const Rooms = () => {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search by room number or type (e.g., 101, Single, Suite)..."
+                placeholder="Search by room number or type (e.g., 101, Single, فردي, جناح)..."
                 className="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-lg"
               />
             </div>
