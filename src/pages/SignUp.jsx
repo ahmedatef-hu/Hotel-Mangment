@@ -22,7 +22,6 @@ const SignUp = () => {
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));
     
-    // Real-time validation
     if (touched[name]) {
       validateField(name, value);
     }
@@ -87,7 +86,6 @@ const SignUp = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
     
-    // Mark all fields as touched
     const allTouched = {
       firstName: true,
       lastName: true,
@@ -97,12 +95,10 @@ const SignUp = () => {
     };
     setTouched(allTouched);
     
-    // Validate all fields
     Object.keys(formData).forEach(key => {
       validateField(key, formData[key]);
     });
     
-    // Check if there are any errors
     const hasErrors = Object.keys(formData).some(key => {
       const nameVal = validateName(formData[key]);
       if ((key === 'firstName' || key === 'lastName') && !nameVal.isValid) return true;
@@ -167,12 +163,6 @@ const SignUp = () => {
           </h2>
           <p className="mt-2 text-sm text-gray-600">
             Join us today
-          </p>
-          <p className="mt-1 text-sm text-gray-500">
-            Already have an account?{' '}
-            <Link to="/login" className="font-medium text-blue-600 hover:text-blue-500">
-              Sign in here
-            </Link>
           </p>
         </div>
 
@@ -272,7 +262,6 @@ const SignUp = () => {
                 <p className="mt-1 text-xs text-red-600">{errors.password}</p>
               )}
               
-              {/* Password Strength Indicator */}
               {formData.password && passwordStrength && (
                 <div className="mt-2">
                   <div className="flex items-center justify-between mb-1">
@@ -324,6 +313,13 @@ const SignUp = () => {
           >
             Sign Up
           </button>
+          
+          <p className="mt-4 text-center text-sm text-gray-500">
+            Already have an account?{' '}
+            <Link to="/login" className="font-medium text-blue-600 hover:text-blue-500">
+              Sign in here
+            </Link>
+          </p>
         </form>
       </div>
     </div>
